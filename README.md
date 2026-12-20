@@ -1,6 +1,6 @@
 # BigQuery to ClickHouse: migrate by savings
 
-A prompt for AI coding agents that helps you cut your BigQuery bill by moving features to ClickHouse one at a time, starting with the one that saves the most.
+A Claude Code skill that helps you cut your BigQuery bill by moving features to ClickHouse one at a time, starting with the one that saves the most.
 
 A feature only moves if your total bill, BigQuery plus ClickHouse, goes down. If it's faster but not cheaper, it stays on BigQuery.
 
@@ -29,11 +29,9 @@ cp -r skills/bq-to-clickhouse <your-project>/.claude/skills/
 
 Then run `/bq-to-clickhouse` in Claude Code, or ask it to cut your BigQuery bill. It will ask for any inputs you haven't given.
 
-### As a plain prompt (any agent)
+### With another agent
 
-1. Open [prompt.md](prompt.md) and copy the prompt.
-2. Fill in the inputs at the top.
-3. Paste it into an agent that can run queries on BigQuery and on a ClickHouse dev service.
+Give it [SKILL.md](skills/bq-to-clickhouse/SKILL.md) and the [queries](skills/bq-to-clickhouse/queries) folder, fill in the inputs, and run it in an agent that can query BigQuery and a ClickHouse dev service.
 
 ### Either way
 
@@ -50,9 +48,8 @@ Start with one small feature. The agent is told to stop for your approval before
 ## Files
 
 ```
-prompt.md                          the full prompt, for any agent
 skills/bq-to-clickhouse/
-  SKILL.md                         same workflow, as a Claude Code skill
+  SKILL.md                         the full workflow
   queries/
     step0-cost-by-feature.sql      Step 0: BigQuery cost by feature
     step0-commitments.sql          Step 0: active slot commitments and end dates
