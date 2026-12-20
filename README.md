@@ -8,14 +8,20 @@ How it works
 
 Access check: the agent tests every permission it needs before it starts.
 
-Step 0, rank: split the BigQuery bill by feature, read your slot commitments and rank features by net saving.
-Step 1, query: find the queries that drive the cost and design the ClickHouse tables around them.
-Step 2, store: choose how the data gets to ClickHouse and stays fresh.
-Step 3, benchmark: check that the results match, then measure speed, data age and net saving.
+Step 0: rank: split the BigQuery bill by feature, read your slot commitments and rank features by net saving.
+
+Step 1: query: find the queries that drive the cost and design the ClickHouse tables around them.
+
+Step 2: store: choose how the data gets to ClickHouse and stays fresh.
+
+Step 3: benchmark: check that the results match, then measure speed, data age and net saving.
+
 Verdict: migrate, hold or stay on BigQuery. Then repeat with the next feature.
+
 How to use it
 
 Open prompt.md and copy the prompt.
+
 Fill in the inputs at the top.
 Paste it into an agent that can run queries on BigQuery and on a ClickHouse dev service.
 Grant only the access it lists as missing. Never paste passwords or keys into the chat.
